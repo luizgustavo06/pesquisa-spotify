@@ -1,0 +1,35 @@
+<div class="container">
+  @if (isLoading()) {
+  <p>Carregando detalhes do artista...</p>
+  } @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+  } @else if (artist()) {
+  <header class="artist-header">
+    <img [src]="artist().images[0].url" [alt]="artist().name" class="artist-image" />
+    <div class="artist-info">
+      <h1>{{ artist().name }}</h1>
+      <p>{{ artist().followers.total | number }} seguidores</p>
+      <div class="genres">
+        @for (genre of artist().genres; track genre) {
+        <span class="genre-tag">{{ genre }}</span>
+        }
+      </div>
+      <a routerLink="/" class="back-button">Voltar para a busca</a>
+    </div>
+  </header>
+
+  <section class="albums-section">
+    <h2>Álbuns</h2>
+    <div class="albums-grid">
+      @for (album of albums(); track album.id) {
+      <a [routerLink]="['/album', album.id]" class="album-card-link">
+        <div class="album-card">
+          <img [src]="album.images[0].url" [alt]="album.name" />
+          <p class="album-name">{{ album.name }}</p>
+        </div>
+      </a>
+      }
+    </div>
+  </section>
+  }
+</div>

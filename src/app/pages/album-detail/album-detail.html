@@ -1,0 +1,39 @@
+<div class="container">
+  @if (isLoading()) {
+    <p>Carregando detalhes do álbum...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (album()) {
+    <div class="album-header">
+      <img [src]="album().images[0].url" [alt]="album().name" class="album-cover">
+      <div class="album-info">
+        <h1>{{ album().name }}</h1>
+        <h2>{{ album().artists[0].name }}</h2>
+        <p>Lançamento: {{ album().release_date | date: 'dd/MM/yyyy' }}</p>
+        <a [routerLink]="['/artist', album().artists[0].id]" class="back-button">Ver artista</a>
+      </div>
+    </div>
+
+    <div class="track-list">
+      <h3>Faixas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Duração</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (track of album().tracks.items; track track.id) {
+            <tr>
+              <td>{{ track.track_number }}</td>
+              <td>{{ track.name }}</td>
+              <td>{{ track.duration_ms | date:'m:ss' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
